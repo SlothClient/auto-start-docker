@@ -1,87 +1,87 @@
-# Docker Desktop Auto-Start Wrapper
+# Docker Desktop 自动启动工具
 
-Automatically starts Docker Desktop when you run a docker command.
+执行 docker 命令时自动启动 Docker Desktop。
 
-## Features
+## 功能特性
 
-- Auto-detect if Docker Desktop is running
-- Silently start Docker Desktop in background
-- Wait for Docker daemon to be ready
-- Support multiple shells: Git Bash, WSL, PowerShell, CMD
+- 自动检测 Docker Desktop 是否运行
+- 静默启动 Docker Desktop（无弹窗干扰）
+- 智能等待 Docker 服务就绪
+- 支持多种 shell 环境：Git Bash、WSL、PowerShell、CMD
 
-## Quick Start
+## 快速开始
 
-### Method 1: Use Install Script (Recommended)
+### 方法一：使用安装脚本（推荐）
 
 ```powershell
-# Run in PowerShell (as Admin for CMD support)
+# 以管理员身份运行 PowerShell
 .\install.ps1
 ```
 
-The install script will:
-- Configure Git Bash (`~/.bashrc`)
-- Configure PowerShell (`$PROFILE`)
-- Offer CMD AutoRun setup via registry
+安装脚本会自动：
+- 配置 Git Bash（`~/.bashrc`）
+- 配置 PowerShell（`$PROFILE`）
+- 提供 CMD AutoRun 注册表配置选项
 
-### Method 2: Manual Install
+### 方法二：手动安装
 
-**Git Bash / WSL** - Add to `~/.bashrc`:
+**Git Bash / WSL** - 在 `~/.bashrc` 末尾添加：
 
 ```bash
 source /d/my-devs/auto-start-docker/docker-wrapper.sh
 ```
 
-**PowerShell** - Add to `$PROFILE`:
+**PowerShell** - 在 `$PROFILE` 末尾添加：
 
 ```powershell
 . D:\my-devs\auto-start-docker\docker-wrapper.ps1
 ```
 
-**CMD** - Add to PATH or use install script for registry AutoRun.
+**CMD** - 添加到 PATH 或使用安装脚本配置注册表 AutoRun。
 
-## Verify
+## 验证安装
 
-1. Close Docker Desktop (right-click tray icon -> Quit)
-2. Open a new terminal
-3. Run `docker ps`
-4. You should see "Starting Docker Desktop..." then wait for Docker to be ready
+1. 关闭 Docker Desktop（右键托盘图标 → 退出）
+2. 打开新的终端窗口
+3. 执行 `docker ps`
+4. 应该看到 "Starting Docker Desktop..." 然后等待 Docker 就绪
 
-## Files
+## 文件说明
 
-| File | Description |
-|------|-------------|
-| `docker-wrapper.sh` | Bash/Zsh wrapper (Git Bash, WSL) |
-| `docker-wrapper.ps1` | PowerShell wrapper |
-| `docker-wrapper.bat` | CMD wrapper |
-| `install.ps1` | One-click install script |
+| 文件 | 说明 |
+|------|------|
+| `docker-wrapper.sh` | Bash/Zsh 包装脚本（Git Bash、WSL） |
+| `docker-wrapper.ps1` | PowerShell 包装脚本 |
+| `docker-wrapper.bat` | CMD 包装脚本 |
+| `install.ps1` | 一键安装脚本 |
 
-## Configuration
+## 配置选项
 
-### Timeout
+### 超时时间
 
-Default timeout is 60 seconds. Modify `TIMEOUT` variable in each script:
+默认等待 Docker 启动的时间为 60 秒。可在各脚本中修改 `TIMEOUT` 变量：
 
 ```bash
 # docker-wrapper.sh
-local TIMEOUT=120
+local TIMEOUT=120  # 改为 120 秒
 ```
 
 ```powershell
 # docker-wrapper.ps1
-$timeout = 120
+$timeout = 120  # 改为 120 秒
 ```
 
-### Docker Desktop Path
+### Docker Desktop 路径
 
-If Docker Desktop is installed in a custom location, modify `DOCKER_DESKTOP` variable.
+如果 Docker Desktop 安装在自定义位置，修改 `DOCKER_DESKTOP` 变量。
 
-## Uninstall
+## 卸载
 
-Remove the source/dot line from:
-- Bash: `~/.bashrc`
-- PowerShell: `$PROFILE`
-- CMD: Registry AutoRun in `HKCU\Software\Microsoft\Command Processor`
+从对应的配置文件中删除添加的内容：
+- Bash: `~/.bashrc` 中的 `source` 行
+- PowerShell: `$PROFILE` 中的 `. docker-wrapper.ps1` 行
+- CMD: 注册表 `HKCU\Software\Microsoft\Command Processor` 中的 AutoRun 值
 
-## License
+## 许可证
 
 MIT
